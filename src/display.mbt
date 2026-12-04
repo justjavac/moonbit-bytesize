@@ -6,12 +6,13 @@
 ///
 /// `Format` controls the unit family (IEC or SI), whether separators are kept,
 /// and how suffixes such as `B` or `iB` are produced.
+#derive(Debug)
 pub enum Format {
   Iec
   IecShort
   Si
   SiShort
-} derive(Debug)
+}
 
 ///|
 pub extend Format with @moonbitlang/core/debug.Debug::{to_repr}
@@ -90,10 +91,11 @@ pub fn Format::unit_suffix(self : Format) -> String {
 ///
 /// `Display` stores the raw byte count together with the selected `Format`.
 /// Newly created instances default to IEC formatting until you switch styles.
+#derive(Debug)
 pub struct Display {
   byte_size : UInt64
   format : Format
-} derive(Debug)
+}
 
 ///|
 pub extend Display with @moonbitlang/core/debug.Debug::{to_repr}
