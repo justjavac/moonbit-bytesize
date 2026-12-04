@@ -161,15 +161,16 @@ pub fn pib(size : UInt64) -> UInt64 {
 ///
 /// `ByteSize` stores the canonical value in bytes while exposing constructors,
 /// comparisons, arithmetic traits, and formatting helpers for SI and IEC output.
+#derive(Debug, Eq, Compare, Hash, Default)
 pub struct ByteSize {
   size : UInt64
-} derive(Debug, Eq, Compare, Hash, Default)
+}
 
 ///|
 pub extend ByteSize with Eq::{not_equal, equal}
 
 ///|
-pub extend ByteSize with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend ByteSize with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend ByteSize with Hash::{hash, hash_combine}
